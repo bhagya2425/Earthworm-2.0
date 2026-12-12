@@ -1,0 +1,78 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--ew-surface);
+    color: var(--ew-on-surface);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Android mobile viewport minimum height stability */
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Tabular figures for dense telemetry & agricultural metric readouts */
+.telemetry-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Android safe-area padding for fixed bottom navigation */
+.safe-area-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Touch target helper (min 44px per EARTHWORM 2.0 DESIGN.md) */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Subtle custom scrollbars matching sage palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ew-surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ew-outline-variant);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ew-outline);
+}

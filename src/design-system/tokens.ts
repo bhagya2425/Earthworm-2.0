@@ -1,0 +1,153 @@
+/**
+ * EARTHWORM 2.0 Design System Tokens
+ * Exported verbatim from Google Stitch asset: assets/3c8d718bcf4447e99748e0b5f9534e05
+ */
+
+export const EARTHWORM_TOKENS = {
+  identity: {
+    name: 'EARTHWORM 2.0',
+    projectId: 'projects/10154412491908481352',
+    designSystemAsset: 'assets/3c8d718bcf4447e99748e0b5f9534e05',
+    colorMode: 'LIGHT' as const,
+  },
+  colors: {
+    primary: '#003b1b',
+    onPrimary: '#ffffff',
+    primaryContainer: '#14532d',
+    onPrimaryContainer: '#87c695',
+    primaryFixed: '#b1f2be',
+    primaryFixedDim: '#96d5a3',
+    onPrimaryFixed: '#00210d',
+    onPrimaryFixedVariant: '#12512c',
+    inversePrimary: '#96d5a3',
+
+    secondary: '#3f6a00',
+    onSecondary: '#ffffff',
+    secondaryContainer: '#aef35e',
+    onSecondaryContainer: '#426e00',
+    secondaryFixed: '#b1f661',
+    secondaryFixedDim: '#96d947',
+    onSecondaryFixed: '#0f2000',
+    onSecondaryFixedVariant: '#2e4f00',
+
+    tertiary: '#003934',
+    onTertiary: '#ffffff',
+    tertiaryContainer: '#00524b',
+    onTertiaryContainer: '#5bc9bc',
+    tertiaryFixed: '#89f5e7',
+    tertiaryFixedDim: '#6bd8cb',
+    onTertiaryFixed: '#00201d',
+    onTertiaryFixedVariant: '#005049',
+
+    surface: '#f0fdf4',
+    surfaceBright: '#f0fdf4',
+    surfaceDim: '#d0ddd5',
+    surfaceVariant: '#d9e6dd',
+    surfaceTint: '#2e6a41',
+    surfaceContainerLowest: '#ffffff',
+    surfaceContainerLow: '#eaf7ee',
+    surfaceContainer: '#e4f1e8',
+    surfaceContainerHigh: '#deebe3',
+    surfaceContainerHighest: '#d9e6dd',
+    onSurface: '#131e19',
+    onSurfaceVariant: '#404941',
+    inverseSurface: '#27332d',
+    inverseOnSurface: '#e7f4eb',
+
+    background: '#f0fdf4',
+    onBackground: '#131e19',
+    outline: '#717970',
+    outlineVariant: '#c0c9be',
+
+    error: '#ba1a1a',
+    onError: '#ffffff',
+    errorContainer: '#ffdad6',
+    onErrorContainer: '#93000a',
+
+    brandOverrides: {
+      primary: '#14532d',
+      secondary: '#65a30d',
+      tertiary: '#0d9488',
+      neutral: '#f0fdf4',
+    },
+  },
+  typography: {
+    fontFamily: 'Inter',
+    scale: {
+      headlineLg: {
+        fontFamily: 'Inter',
+        fontSize: '32px',
+        fontWeight: '600',
+        lineHeight: '40px',
+        letterSpacing: '-0.02em',
+      },
+      headlineLgMobile: {
+        fontFamily: 'Inter',
+        fontSize: '24px',
+        fontWeight: '600',
+        lineHeight: '32px',
+        letterSpacing: '-0.01em',
+      },
+      headlineMd: {
+        fontFamily: 'Inter',
+        fontSize: '24px',
+        fontWeight: '600',
+        lineHeight: '32px',
+        letterSpacing: '-0.01em',
+      },
+      headlineSm: {
+        fontFamily: 'Inter',
+        fontSize: '20px',
+        fontWeight: '500',
+        lineHeight: '28px',
+      },
+      bodyLg: {
+        fontFamily: 'Inter',
+        fontSize: '16px',
+        fontWeight: '400',
+        lineHeight: '24px',
+      },
+      bodyMd: {
+        fontFamily: 'Inter',
+        fontSize: '14px',
+        fontWeight: '400',
+        lineHeight: '20px',
+      },
+      bodySm: {
+        fontFamily: 'Inter',
+        fontSize: '13px',
+        fontWeight: '400',
+        lineHeight: '18px',
+      },
+      labelMd: {
+        fontFamily: 'Inter',
+        fontSize: '14px',
+        fontWeight: '500',
+        lineHeight: '20px',
+      },
+      labelSm: {
+        fontFamily: 'Inter',
+        fontSize: '12px',
+        fontWeight: '500',
+        lineHeight: '16px',
+      },
+    },
+  },
+  radius: {
+    sm: '0.25rem',
+    default: '0.5rem',
+    md: '0.75rem',
+    lg: '1rem',
+    xl: '1.5rem',
+    full: '9999px',
+  },
+  spacing: {
+    xs: '0.25rem',
+    sm: '0.5rem',
+    md: '1rem',
+    lg: '1.5rem',
+    xl: '2.5rem',
+    gutter: '1.5rem',
+    margin: '2rem',
+  },
+} as const;

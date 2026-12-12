@@ -1,0 +1,74 @@
+:root {
+  /* Primary */
+  --ew-primary: #003b1b;
+  --ew-on-primary: #ffffff;
+  --ew-primary-container: #14532d;
+  --ew-on-primary-container: #87c695;
+  --ew-primary-fixed: #b1f2be;
+  --ew-primary-fixed-dim: #96d5a3;
+  --ew-on-primary-fixed: #00210d;
+  --ew-on-primary-fixed-variant: #12512c;
+  --ew-inverse-primary: #96d5a3;
+
+  /* Secondary */
+  --ew-secondary: #3f6a00;
+  --ew-on-secondary: #ffffff;
+  --ew-secondary-container: #aef35e;
+  --ew-on-secondary-container: #426e00;
+  --ew-secondary-fixed: #b1f661;
+  --ew-secondary-fixed-dim: #96d947;
+  --ew-on-secondary-fixed: #0f2000;
+  --ew-on-secondary-fixed-variant: #2e4f00;
+
+  /* Tertiary */
+  --ew-tertiary: #003934;
+  --ew-on-tertiary: #ffffff;
+  --ew-tertiary-container: #00524b;
+  --ew-on-tertiary-container: #5bc9bc;
+  --ew-tertiary-fixed: #89f5e7;
+  --ew-tertiary-fixed-dim: #6bd8cb;
+  --ew-on-tertiary-fixed: #00201d;
+  --ew-on-tertiary-fixed-variant: #005049;
+
+  /* Surfaces */
+  --ew-surface: #f0fdf4;
+  --ew-surface-bright: #f0fdf4;
+  --ew-surface-dim: #d0ddd5;
+  --ew-surface-variant: #d9e6dd;
+  --ew-surface-tint: #2e6a41;
+  --ew-surface-container-lowest: #ffffff;
+  --ew-surface-container-low: #eaf7ee;
+  --ew-surface-container: #e4f1e8;
+  --ew-surface-container-high: #deebe3;
+  --ew-surface-container-highest: #d9e6dd;
+  --ew-on-surface: #131e19;
+  --ew-on-surface-variant: #404941;
+  --ew-inverse-surface: #27332d;
+  --ew-inverse-on-surface: #e7f4eb;
+
+  /* Outline & Error */
+  --ew-background: #f0fdf4;
+  --ew-on-background: #131e19;
+  --ew-outline: #717970;
+  --ew-outline-variant: #c0c9be;
+  --ew-error: #ba1a1a;
+  --ew-on-error: #ffffff;
+  --ew-error-container: #ffdad6;
+  --ew-on-error-container: #93000a;
+
+  /* Radii & Spacing */
+  --ew-radius-sm: 0.25rem;
+  --ew-radius-default: 0.5rem;
+  --ew-radius-md: 0.75rem;
+  --ew-radius-lg: 1rem;
+  --ew-radius-xl: 1.5rem;
+  --ew-radius-full: 9999px;
+
+  --ew-space-xs: 0.25rem;
+  --ew-space-sm: 0.5rem;
+  --ew-space-md: 1rem;
+  --ew-space-lg: 1.5rem;
+  --ew-space-xl: 2.5rem;
+  --ew-gutter: 1.5rem;
+  --ew-margin: 2rem;
+}
