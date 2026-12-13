@@ -11,7 +11,6 @@ import type {
 import { earthwormApi, type HealthResponse } from './services/api';
 import {
   getTranslations,
-  isSupportedLanguage,
   loadSavedLanguage,
   saveLanguage,
 } from './i18n';
