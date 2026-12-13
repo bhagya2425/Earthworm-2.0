@@ -33,27 +33,14 @@ import { CropResidueView } from './views/CropResidueView';
 
 const LOCAL_FARMER_KEY = 'earthworm_farmer_profile_v2';
 
-function loadCachedFarmer(): FarmerProfile | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(LOCAL_FARMER_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as FarmerProfile;
-  } catch {
-    return null;
-  }
-}
-
 export function App() {
-  const [farmer, setFarmer] = useState<FarmerProfile | null>(() =>
-    loadCachedFarmer()
-  );
-  const [onboardingComplete, setOnboardingComplete] = useState<boolean>(
-    () => loadCachedFarmer() !== null
-  );
+  // Every new visit starts with farmer registration. Do not reuse the previous
+  // browser's cached farmer or the shared demo farmer record from the backend.
+  const [farmer, setFarmer] = useState<FarmerProfile | null>(null);
+  const [onboardingComplete, setOnboardingComplete] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<AppTab>('Dashboard');
   const [language, setLanguage] = useState<LanguageCode>(() =>
-    loadSavedLanguage(undefined, loadCachedFarmer()?.preferredLanguage)
+    loadSavedLanguage(undefined)
   );
   const [fields, setFields] = useState<FieldParcel[]>([]);
   const [activeFieldId, setActiveFieldId] = useState<string>('');
@@ -102,71 +89,32 @@ export function App() {
     }, 3800);
   };
 
-  // Hydrate registered farmer & farms strictly from FastAPI/Supabase backend (never demo defaults)
+  // Start every visitor at farmer registration. Only check backend health here;
+  // farmer and farm records are loaded/created during this visitor's onboarding flow.
   useEffect(() => {
     let cancelled = false;
 
-    async function hydrateFromBackend() {
-      setIsLoadingFarms(true);
+    async function checkBackendHealth() {
       try {
-        const [health, remoteFarmer, remoteFields] = await Promise.all([
-          earthwormApi.getHealth().catch(() => null),
-          earthwormApi.getFarmer(),
-          earthwormApi.listFields(),
-        ]);
-
-        if (cancelled) return;
-
-        if (health) {
+        const health = await earthwormApi.getHealth().catch(() => null);
+        if (!cancelled && health) {
           setBackendHealth(health);
         }
-
-        if (remoteFarmer && remoteFarmer.name) {
-          setFarmer(remoteFarmer);
-          setOnboardingComplete(true);
-          try {
-            window.localStorage.setItem(
-              LOCAL_FARMER_KEY,
-              JSON.stringify(remoteFarmer)
-            );
-          } catch {
-            // ignore storage errors
-          }
-          if (isSupportedLanguage(remoteFarmer.preferredLanguage)) {
-            setLanguage((current) =>
-              loadSavedLanguage(
-                undefined,
-                remoteFarmer.preferredLanguage || current
-              )
-            );
-          }
-        } else {
-          // Backend confirmed no registered farmer exists yet — prompt first-time onboarding
-          setFarmer(null);
-          setOnboardingComplete(false);
+      } finally {
+        if (!cancelled) {
+          setFields([]);
+          setActiveFieldId('');
+          setIsLoadingFarms(false);
           try {
             window.localStorage.removeItem(LOCAL_FARMER_KEY);
           } catch {
             // ignore storage errors
           }
         }
-
-        setFields(remoteFields);
-        setActiveFieldId((current) =>
-          remoteFields.some((f) => f.id === current)
-            ? current
-            : (remoteFields[0]?.id ?? '')
-        );
-      } catch {
-        // Backend offline: never fabricate demo farms; keep fields empty
-      } finally {
-        if (!cancelled) {
-          setIsLoadingFarms(false);
-        }
       }
     }
 
-    void hydrateFromBackend();
+    void checkBackendHealth();
     return () => {
       cancelled = true;
     };
